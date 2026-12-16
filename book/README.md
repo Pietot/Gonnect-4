@@ -43,17 +43,18 @@ To clarify how the book is created, here is a organigram of what's happening whe
 ```mermaid
 flowchart TD
     A["Init database and add first position (empty grid)"]
-    A --> B[Is the queue empty ?]
+    A --> B["Is the queue empty ?"]
     B -- Yes --> End
-    B -- No --> C[Get the next position]
+    B -- No --> C["Get the next position \n(and remove it from the queue)"]
 
-    C --> D[Analyze the position]
+    C --> D["Analyze the position"]
 
-    D --> E[Is the analysis more than 20M nodes ?]
+    D --> E["Is the analysis more than 20M nodes ?"]
 
-    E -- Yes --> F["Add all it's children¹"]
-    E -- No --> C
-    F --> C
+    E -- Yes --> F["Add the canonical key and the analysis to the database"]
+    F --> G["Add all children of the position¹"]
+    E -- No --> B
+    G --> B
 ```
 
 > [!NOTE]
